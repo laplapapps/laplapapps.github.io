@@ -1,3 +1,4 @@
 User-agent: *
-Allow: /app-ads.txt
-Disallow: /
+Allow: /
+
+Sitemap: https://laplapapps.github.io/sitemap.xml
