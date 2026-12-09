@@ -5,10 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Laplap apps</title>
+<meta name="description" content="Laplap makes SvarLock, an app lock, and TideLock, a calm logic puzzle game. Both work offline, with no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #f8f8f9;
+    --card: #ffffff;
+    --visual: #f1f4ff;
+    --text: #282828;
+    --text-2: #4f4f4f;
+    --text-3: #6f6f6f;
+    --link: #4d3ce8;
+    --dot: #6262fa;
+    --line: rgba(40, 40, 40, 0.08);
+    --edge: 80px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 430;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--edge); }
+
+  /* Nav */
+  .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { font-size: 16px; line-height: 20px; font-weight: 460; letter-spacing: -0.32px; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; line-height: 20px; font-weight: 430; letter-spacing: -0.12px; color: var(--text-2);
+    padding: 12px 0; transition: color 150ms var(--ease);
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 96px 0 64px; display: flex; flex-direction: column; gap: 8px; }
+  .hero h1 {
+    margin: 0; font-size: 48px; line-height: 60px; font-weight: 460;
+    letter-spacing: -0.54px; text-wrap: balance;
+  }
+  .hero p {
+    margin: 0; max-width: 600px; font-size: 20px; line-height: 32px;
+    font-weight: 460; letter-spacing: -0.32px; color: var(--text-3); text-wrap: pretty;
+  }
+
+  /* App cards */
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 96px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 24px;
+  }
+  .card-visual { background: var(--visual); aspect-ratio: 626 / 400; }
+  .card-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-body { padding: 40px; display: flex; flex-direction: column; flex: 1; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .icon {
+    width: 56px; height: 56px; border-radius: 8px; flex: none;
+    outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px;
+  }
+  .head h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 550; letter-spacing: -0.32px; }
+  .kind { margin: 2px 0 0; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: 0.02px; color: var(--text-3); }
+  .desc {
+    margin: 20px 0 0; font-size: 16px; line-height: 24px; color: var(--text-2);
+    max-width: 520px; text-wrap: pretty;
+  }
+  .facts { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .facts li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 16px; line-height: 24px; color: var(--text-2);
+  }
+  .facts li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); flex: none;
+    margin-top: 9px;
+  }
+  .actions {
+    margin-top: auto; padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  }
+  .soon, .privacy { white-space: nowrap; }
+  .badge { display: block; border-radius: 7px; transition: transform 150ms var(--ease), opacity 150ms var(--ease); }
+  .badge img { display: block; width: 144px; height: 48px; }
+  .badge:hover { opacity: 0.85; }
+  .badge:active { transform: scale(0.96); }
+  .soon { font-size: 14px; line-height: 20px; color: var(--text-3); }
+  .privacy {
+    font-size: 16px; line-height: 24px; font-weight: 460; letter-spacing: -0.28px; color: var(--link);
+    padding: 10px 0; text-underline-offset: 3px;
+  }
+  .privacy:hover { text-decoration: underline; }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--line); }
+  .footer .wrap {
+    padding-top: 32px; padding-bottom: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
+  }
+  .footer p, .footer a { margin: 0; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: 0.02px; color: var(--text-3); }
+  .footer nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+  .footer a { transition: color 150ms var(--ease); }
+  .footer a:hover { color: var(--text); }
+
+  @media (max-width: 1024px) {
+    :root { --edge: 32px; }
+    .card-body { padding: 32px; }
+  }
+  @media (max-width: 860px) {
+    .apps { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 48px; }
+  }
+  @media (max-width: 560px) {
+    :root { --edge: 16px; }
+    .hero { padding: 48px 0 40px; }
+    .hero h1 { font-size: 36px; line-height: 44px; }
+    .hero p { font-size: 18px; line-height: 28px; }
+    .apps { gap: 16px; padding-bottom: 64px; }
+    .card { border-radius: 20px; }
+    .card-body { padding: 24px; }
+    .nav-links { gap: 20px; }
+    .footer .wrap { flex-direction: column; align-items: flex-start; }
+  }
+</style>
 </head>
 <body>
-<h1>Laplap apps</h1>
-<p>SvarLock: <a href="/svarlock-legal/privacy-policy.html">Privacy Policy</a> and <a href="/svarlock-legal/terms-of-service.html">Terms of Service</a>.</p>
-<p>TideLock: <a href="/tidelock-legal/privacy-policy.html">Privacy Policy</a> and <a href="/tidelock-legal/terms-of-service.html">Terms of Service</a>.</p>
+  <header class="wrap nav">
+    <a class="wordmark" href="/">Laplap</a>
+    <nav class="nav-links" aria-label="Apps">
+      <a href="#svarlock">SvarLock</a>
+      <a href="#tidelock">TideLock</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Simple apps for your phone</h1>
+      <p>SvarLock locks your apps. TideLock is a calm logic puzzle. Both work offline, and neither asks you to make an account.</p>
+    </section>
+
+    <section class="apps" aria-label="Our apps">
+      <article class="card" id="svarlock">
+        <div class="card-visual">
+          <img src="assets/svarlock-preview.webp" width="1252" height="800" alt="The SvarLock app list next to the SvarLock character in a beige hoodie">
+        </div>
+        <div class="card-body">
+          <div class="head">
+            <img class="icon" src="assets/svarlock-icon.png" width="56" height="56" alt="">
+            <div>
+              <h2>SvarLock</h2>
+              <p class="kind">App lock</p>
+            </div>
+          </div>
+          <p class="desc">Lock any app with a PIN or your fingerprint. SvarLock has no ads and works offline.</p>
+          <ul class="facts">
+            <li>No ads, anywhere in the app</li>
+            <li>No internet permission</li>
+            <li>Lock up to 2 apps free, or all apps with Pro</li>
+          </ul>
+          <div class="actions">
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.svarlock.app" target="_blank" rel="noopener">
+              <img src="assets/google-play-badge.svg" width="144" height="48" alt="Get it on Google Play">
+            </a>
+            <a class="privacy" href="/svarlock-legal/privacy-policy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="tidelock">
+        <div class="card-visual">
+          <img src="assets/tidelock-preview.webp" width="1252" height="800" alt="2 TideLock screens: a board of bolts and the map of The Shallows">
+        </div>
+        <div class="card-body">
+          <div class="head">
+            <img class="icon" src="assets/tidelock-icon.png" width="56" height="56" alt="">
+            <div>
+              <h2>TideLock</h2>
+              <p class="kind">Puzzle game</p>
+            </div>
+          </div>
+          <p class="desc">Tap bolts to slide them out and set sea animals free. No timer, so you play at your own speed.</p>
+          <ul class="facts">
+            <li>48 boards in 3 places, plus a daily puzzle</li>
+            <li>Hints and a spare key when you get stuck</li>
+            <li>No account and no sign-in</li>
+          </ul>
+          <div class="actions">
+            <!-- TideLock is not on Google Play yet. When it is live, replace this span with a badge link to
+                 https://play.google.com/store/apps/details?id=com.tidelock.game -->
+            <span class="soon">Coming soon to Google Play</span>
+            <a class="privacy" href="/tidelock-legal/privacy-policy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© 2026 Laplap apps</p>
+      <nav aria-label="Legal">
+        <a href="/svarlock-legal/privacy-policy.html">SvarLock privacy</a>
+        <a href="/svarlock-legal/terms-of-service.html">SvarLock terms</a>
+        <a href="/tidelock-legal/privacy-policy.html">TideLock privacy</a>
+        <a href="/tidelock-legal/terms-of-service.html">TideLock terms</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
